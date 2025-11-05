@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tropiks Restaurant Admin</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <div class="admin-dashboard">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="brand">
+                <div class="logo">🍽️</div>
+                <h1>Tropiks Admin</h1>
+            </div>
+            <nav class="nav-menu">
+                <ul>
+                    <li class="nav-item active" data-tab="overview">
+                        <a href="#"><span class="icon">📊</span> Dashboard</a>
+                    </li>
+                    <li class="nav-item" data-tab="restaurants">
+                        <a href="#"><span class="icon">🏢</span> Restaurants</a>
+                    </li>
+                    <li class="nav-item" data-tab="menu">
+                        <a href="#"><span class="icon">📋</span> Menu</a>
+                    </li>
+                    <li class="nav-item" data-tab="orders">
+                        <a href="#"><span class="icon">🛒</span> Orders</a>
+                    </li>
+                    <li class="nav-item" data-tab="reservations">
+                        <a href="#"><span class="icon">📅</span> Reservations</a>
+                    </li>
+                </ul>
+            </nav>
+            <div class="user-info">
+                <div class="avatar">👤</div>
+                <div class="user-details">
+                    <div class="user-name">Admin</div>
+                    <div class="user-role">Restaurant Manager</div>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Content -->
+        <main class="main-content">
+            <header class="top-header">
+                <div class="header-content">
+                    <div class="header-left">
+                        <button class="menu-toggle" id="menu-toggle">☰</button>
+                        <h2 id="page-title">Dashboard</h2>
+                    </div>
+                    <div class="header-right">
+                        <div class="search-box">
+                            <input type="text" placeholder="Search...">
+                        </div>
+                        <div class="notifications">
+                            <span>🔔</span>
+                            <span class="badge">3</span>
+                        </div>
+                        <div class="user-avatar">👤</div>
+                    </div>
+                </div>
+            </header>
+            
+            <div class="dashboard-content">
+                <!-- Overview Dashboard -->
+                <section id="overview" class="tab-content active">
+                    <div class="section-header">
+                        <h2>Restaurant Overview</h2>
+                        <p>Welcome back! Here's what's happening today.</p>
+                    </div>
+                    
+                    <div class="stats-grid">
+                        <div class="stat-card revenue">
+                            <div class="stat-icon">💰</div>
+                            <div class="stat-value">$24,567</div>
+                            <div class="stat-label">Total Revenue</div>
+                            <div class="stat-change positive">+12.5% from last week</div>
+                        </div>
+                        <div class="stat-card orders">
+                            <div class="stat-icon">🛒</div>
+                            <div class="stat-value">128</div>
+                            <div class="stat-label">Orders Today</div>
+                            <div class="stat-change positive">+8.3% from yesterday</div>
+                        </div>
+                        <div class="stat-card reservations">
+                            <div class="stat-icon">📅</div>
+                            <div class="stat-value">42</div>
+                            <div class="stat-label">Reservations</div>
+                            <div class="stat-change negative">-2.1% from yesterday</div>
+                        </div>
+                        <div class="stat-card restaurants">
+                            <div class="stat-icon">🏢</div>
+                            <div class="stat-value">5</div>
+                            <div class="stat-label">Active Locations</div>
+                            <div class="stat-change positive">+1 new location</div>
+                        </div>
+                    </div>
+                    
+                    <div class="charts-section">
+                        <div class="chart-container">
+                            <h3>Revenue Overview</h3>
+                            <div class="chart-placeholder">
+                                <div class="chart-visual">
+                                    <div class="chart-bar" style="height: 70%;"></div>
+                                    <div class="chart-bar" style="height: 85%;"></div>
+                                    <div class="chart-bar" style="height: 60%;"></div>
+                                    <div class="chart-bar" style="height: 90%;"></div>
+                                    <div class="chart-bar" style="height: 75%;"></div>
+                                    <div class="chart-bar" style="height: 80%;"></div>
+                                    <div class="chart-bar" style="height: 88%;"></div>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chart-container">
+                            <h3>Popular Menu Items</h3>
+                            <div class="chart-placeholder">
+                                <div class="item-list">
+                                    <div class="item">
+                                        <span class="item-name">Margherita Pizza</span>
+                                        <span class="item-value">124 orders</span>
+                                    </div>
+                                    <div class="item">
+                                        <span class="item-name">Caesar Salad</span>
+                                        <span class="item-value">98 orders</span>
+                                    </div>
+                                    <div class="item">
+                                        <span class="item-name">Grilled Salmon</span>
+                                        <span class="item-value">89 orders</span>
+                                    </div>
+                                    <div class="item">
+                                        <span class="item-name">Chocolate Cake</span>
+                                        <span class="item-value">76 orders</span>
+                                    </div>
+                                    <div class="item">
+                                        <span class="item-name">Iced Tea</span>
+                                        <span class="item-value">156 orders</span>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="activity-section">
+                        <h3>Recent Activity</h3>
+                        <div class="activity-list">
+                            <div class="activity-item">
+                                <div class="activity-icon">🛒</div>
+                                <div class="activity-content">
+                                    <p>New order placed: Order #12345</p>
+                                    <span class="activity-time">2 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">📅</div>
+                                <div class="activity-content">
+                                    <p>Reservation confirmed: Table for 4 at 7 PM</p>
+                                    <span class="activity-time">15 minutes ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">🏢</div>
+                                <div class="activity-content">
+                                    <p>New restaurant added: Downtown Tropiks</p>
+                                    <span class="activity-time">2 hours ago</span>
+                                </div>
+                            </div>
+                            <div class="activity-item">
+                                <div class="activity-icon">📋</div>
+                                <div class="activity-content">
+                                    <p>Menu item updated: Caesar Salad price changed</p>
+                                    <span class="activity-time">4 hours ago</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+                
+                <!-- Restaurants Section -->
+                <section id="restaurants" class="tab-content">
+                    <div class="section-header">
+                        <h2>Restaurants</h2>
+                        <p>Manage your restaurant locations and details</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="add-restaurant-btn" class="btn-primary">
+                            <span>+</span> Add Restaurant
+                        </button>
+                        <div class="search-filter">
+                            <input type="text" id="restaurant-search" placeholder="Search restaurants...">
+                        </div>
+                    </div>
+                    
+                    <div id="restaurant-form-container" class="form-container hidden">
+                        <h3 id="restaurant-form-title">Add New Restaurant</h3>
+                        <form id="restaurant-form">
+                            <input type="hidden" id="restaurant-id">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="restaurant-name">Restaurant Name</label>
+                                    <input type="text" id="restaurant-name" placeholder="Enter restaurant name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="restaurant-phone">Phone Number</label>
+                                    <input type="tel" id="restaurant-phone" placeholder="Enter phone number" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="restaurant-address">Address</label>
+                                <textarea id="restaurant-address" placeholder="Enter full address" required></textarea>
+                            </div>
+                            <div class="form-group">
+                                <label for="restaurant-logo">Logo</label>
+                                <input type="file" id="restaurant-logo" accept="image/*">
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Save Restaurant</button>
+                                <button type="button" id="cancel-restaurant-btn" class="btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-grid">
+                        <table id="restaurants-table">
+                            <thead>
+                                <tr>
+                                    <th>Name</th>
+                                    <th>Address</th>
+                                    <th>Phone</th>
+                                    <th>Created</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="restaurants-data">
+                                <!-- Data will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Menu Section -->
+                <section id="menu" class="tab-content">
+                    <div class="section-header">
+                        <h2>Menu Items</h2>
+                        <p>Manage your restaurant menu items</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="add-menu-item-btn" class="btn-primary">
+                            <span>+</span> Add Menu Item
+                        </button>
+                        <div class="search-filter">
+                            <input type="text" id="menu-item-search" placeholder="Search menu items...">
+                            <select id="menu-item-restaurant-filter">
+                                <option value="">All Restaurants</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="menu-item-form-container" class="form-container hidden">
+                        <h3 id="menu-item-form-title">Add New Menu Item</h3>
+                        <form id="menu-item-form">
+                            <input type="hidden" id="menu-item-id">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="menu-item-restaurant">Restaurant</label>
+                                    <select id="menu-item-restaurant" required>
+                                        <option value="">Select Restaurant</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="menu-item-name">Item Name</label>
+                                    <input type="text" id="menu-item-name" placeholder="Enter item name" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="menu-item-price">Price ($)</label>
+                                    <input type="number" id="menu-item-price" step="0.01" min="0" placeholder="0.00" required>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="menu-item-description">Description</label>
+                                <textarea id="menu-item-description" placeholder="Enter description" required></textarea>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="menu-item-image">Image</label>
+                                    <input type="file" id="menu-item-image" accept="image/*">
+                                </div>
+                                <div class="form-group checkbox-group">
+                                    <label for="menu-item-available">
+                                        <input type="checkbox" id="menu-item-available" checked> Available
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Save Menu Item</button>
+                                <button type="button" id="cancel-menu-item-btn" class="btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-grid">
+                        <table id="menu-items-table">
+                            <thead>
+                                <tr>
+                                    <th>Item</th>
+                                    <th>Restaurant</th>
+                                    <th>Description</th>
+                                    <th>Price</th>
+                                    <th>Available</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="menu-items-data">
+                                <!-- Data will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Orders Section -->
+                <section id="orders" class="tab-content">
+                    <div class="section-header">
+                        <h2>Orders</h2>
+                        <p>Manage customer orders</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="add-order-btn" class="btn-primary">
+                            <span>+</span> Add Order
+                        </button>
+                        <div class="search-filter">
+                            <input type="text" id="order-search" placeholder="Search orders...">
+                            <select id="order-status-filter">
+                                <option value="">All Statuses</option>
+                                <option value="PENDING">Pending</option>
+                                <option value="PREPARING">Preparing</option>
+                                <option value="DELIVERED">Delivered</option>
+                                <option value="CANCELLED">Cancelled</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="order-form-container" class="form-container hidden">
+                        <h3 id="order-form-title">Add New Order</h3>
+                        <form id="order-form">
+                            <input type="hidden" id="order-id">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="order-user">User ID</label>
+                                    <input type="number" id="order-user" min="1" placeholder="Enter user ID" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="order-restaurant">Restaurant</label>
+                                    <select id="order-restaurant" required>
+                                        <option value="">Select Restaurant</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="order-total-price">Total Price ($)</label>
+                                    <input type="number" id="order-total-price" step="0.01" min="0" placeholder="0.00" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="order-status">Status</label>
+                                    <select id="order-status" required>
+                                        <option value="PENDING">Pending</option>
+                                        <option value="PREPARING">Preparing</option>
+                                        <option value="DELIVERED">Delivered</option>
+                                        <option value="CANCELLED">Cancelled</option>
+                                    </select>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="order-delivery-address">Delivery Address</label>
+                                <textarea id="order-delivery-address" placeholder="Enter delivery address" required></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Save Order</button>
+                                <button type="button" id="cancel-order-btn" class="btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-grid">
+                        <table id="orders-table">
+                            <thead>
+                                <tr>
+                                    <th>Order ID</th>
+                                    <th>User</th>
+                                    <th>Restaurant</th>
+                                    <th>Total</th>
+                                    <th>Status</th>
+                                    <th>Date</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="orders-data">
+                                <!-- Data will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+                
+                <!-- Reservations Section -->
+                <section id="reservations" class="tab-content">
+                    <div class="section-header">
+                        <h2>Reservations</h2>
+                        <p>Manage table reservations</p>
+                    </div>
+                    
+                    <div class="controls">
+                        <button id="add-reservation-btn" class="btn-primary">
+                            <span>+</span> Add Reservation
+                        </button>
+                        <div class="search-filter">
+                            <input type="text" id="reservation-search" placeholder="Search reservations...">
+                            <select id="reservation-restaurant-filter">
+                                <option value="">All Restaurants</option>
+                            </select>
+                        </div>
+                    </div>
+                    
+                    <div id="reservation-form-container" class="form-container hidden">
+                        <h3 id="reservation-form-title">Add New Reservation</h3>
+                        <form id="reservation-form">
+                            <input type="hidden" id="reservation-id">
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="reservation-user">User ID</label>
+                                    <input type="number" id="reservation-user" min="1" placeholder="Enter user ID" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-restaurant">Restaurant</label>
+                                    <select id="reservation-restaurant" required>
+                                        <option value="">Select Restaurant</option>
+                                    </select>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-date">Date</label>
+                                    <input type="date" id="reservation-date" required>
+                                </div>
+                                <div class="form-group">
+                                    <label for="reservation-time">Time</label>
+                                    <input type="time" id="reservation-time" required>
+                                </div>
+                            </div>
+                            <div class="form-row">
+                                <div class="form-group">
+                                    <label for="reservation-party-size">Party Size</label>
+                                    <input type="number" id="reservation-party-size" min="1" max="20" placeholder="Number of guests" required>
+                                </div>
+                                <div class="form-group checkbox-group">
+                                    <label for="reservation-confirmed">
+                                        <input type="checkbox" id="reservation-confirmed"> Confirmed
+                                    </label>
+                                </div>
+                            </div>
+                            <div class="form-group">
+                                <label for="reservation-notes">Notes</label>
+                                <textarea id="reservation-notes" placeholder="Additional notes"></textarea>
+                            </div>
+                            <div class="form-actions">
+                                <button type="submit" class="btn-primary">Save Reservation</button>
+                                <button type="button" id="cancel-reservation-btn" class="btn-secondary">Cancel</button>
+                            </div>
+                        </form>
+                    </div>
+                    
+                    <div class="data-grid">
+                        <table id="reservations-table">
+                            <thead>
+                                <tr>
+                                    <th>User</th>
+                                    <th>Restaurant</th>
+                                    <th>Date</th>
+                                    <th>Time</th>
+                                    <th>Party Size</th>
+                                    <th>Status</th>
+                                    <th>Actions</th>
+                                </tr>
+                            </thead>
+                            <tbody id="reservations-data">
+                                <!-- Data will be loaded dynamically -->
+                            </tbody>
+                        </table>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+    
+    <script src="script.js"></script>
+</body>
+</html>

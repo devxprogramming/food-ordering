@@ -1,0 +1,97 @@
+# -------------------------------------------------
+# General .dockerignore for a Python/Django API
+# -------------------------------------------------
+
+# --- Python & Virtual Environments ---
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# Virtual environments
+# The container itself IS the virtual environment.
+# Including your local venv would add massive bloat and can cause conflicts.
+.venv
+venv/
+env/
+ENV/
+.egg-info/
+dist/
+build/
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Unit test / coverage reports
+# These are not needed in a production environment.
+.coverage
+.pytest_cache/
+htmlcov/
+.tox/
+.cache
+nosetests.xml
+coverage.xml
+*.cover
+.hypothesis/
+
+# --- Django Specific ---
+# Local settings and secrets - NEVER BAKE THESE INTO AN IMAGE
+# These should be injected via environment variables in production.
+local_settings.py
+.env
+.env.*
+
+# Local development database file
+# Your production database should be external (e.g., PostgreSQL, RDS).
+db.sqlite3
+
+# Runtime artifacts
+# Log files should be piped to stdout/stderr for Docker to capture.
+*.log
+
+# User-uploaded media files
+# These should be stored on persistent volumes or cloud storage (e.g., S3).
+media/
+
+# --- Source Control & OS Files ---
+# Git repository and history
+# This adds massive bloat and is a potential information leak.
+.git/
+.gitignore
+
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+
+# Linux
+*~
+
+# --- IDEs & Editors ---
+# Editor directories and files
+.vscode/
+.idea/
+*.swp
+*.swo
+*~
+
+# --- Documentation & Project Files ---
+# Optional: Exclude project-level documentation from the final image
+README.md
+CHANGELOG.md
+LICENSE
+
+# --- Frontend / Node.js (if applicable) ---
+# If you use Node.js for frontend tooling (Webpack, etc.), the node_modules
+# directory is huge and not needed in the final Python API image. Build
+# your assets and then discard this directory.
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*

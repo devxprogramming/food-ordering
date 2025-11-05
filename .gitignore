@@ -1,0 +1,194 @@
+# ==========================================
+# Comprehensive .gitignore for Python/Django Web API
+# ==========================================
+#
+# NOTES:
+# - This is a starting point. You should review and adjust it for your project's specific needs.
+# - Lines starting with `#` are comments.
+# - Use `git rm -r --cached <directory/file>` to remove files that are already tracked by Git.
+#
+
+# ------------------------------------------
+# 1. Python Core (Bytecode & Distribution)
+# ------------------------------------------
+#
+# Compiled source files
+# Python will create these .pyc files automatically to speed up subsequent runs.
+# They are specific to your Python version and should not be shared.
+*.py[cod]
+*$py.class
+
+# Distribution / packaging
+# These directories are created when you build a distributable version of your project.
+# They contain platform-specific files and should not be in the main repository.
+[.bd]ist/
+build/
+*.egg-info/
+*.egg
+.installed.cfg
+*.egg
+MANIFEST
+
+# Installer logs
+pip-log.txt
+pip-delete-this-directory.txt
+
+# ------------------------------------------
+# 2. Virtual Environments
+# ------------------------------------------
+#
+# The entire virtual environment folder should be ignored.
+# It's specific to your machine and its dependencies are listed in requirements.txt, Pipfile, or pyproject.toml.
+#
+# Common names for virtual environment directories:
+venv/
+env/
+ENV/
+env.bak/
+venv.bak/
+.venv/
+
+# For Pipenv users:
+# The Pipfile defines dependencies, but the lock file can be environment-specific.
+# It is a common debate whether to commit Pipfile.lock. For a generic .gitignore, we ignore it.
+# If your team needs strict version pinning, you can remove this line.
+Pipfile.lock
+
+# For Poetry users:
+# The pyproject.toml file is the source of truth. The poetry.lock file can be regenerated.
+# Similar to Pipenv.lock, it's often ignored for flexibility unless a strict dependency lock is required.
+poetry.lock
+
+# ------------------------------------------
+# 3. Django Specifics
+# ------------------------------------------
+#
+# The default SQLite database. This is a development database and should not be committed.
+db.sqlite3
+db.sqlite3-journal
+
+# Local settings and secrets
+# This file typically contains sensitive data like SECRET_KEY, database credentials, and API keys.
+local_settings.py
+.env
+.env.local
+.env.production
+.env.staging
+
+# User-uploaded media files
+# This directory contains files uploaded by users. It should never be in version control.
+media/
+
+# Collected static files
+# Django's `collectstatic` command gathers all static files into a single directory.
+# The SOURCE files (e.g., in your app's 'static/' folders) SHOULD be in the repo.
+# The COLLECTED files (the output of the command) should NOT be.
+# STATIC_ROOT is the destination directory for collectstatic. Common names:
+static_root/
+staticfiles/
+static_collected/
+
+# Logs
+# Django (and other services) often write log files. They clutter the repo and can be large.
+*.log
+
+# Translation files
+# .po (portable object) files are the human-readable translations and are usually committed.
+# .mo (machine object) files are compiled from .po files and should be ignored.
+*.mo
+
+# ------------------------------------------
+# 4. Testing, Code Quality, and CI
+# ------------------------------------------
+#
+# Coverage.py output
+# Used to track how much of your code is covered by tests.
+htmlcov/
+.coverage
+.coverage.*
+coverage.xml
+*.cover
+.hypothesis/
+.pytest_cache/
+
+# tox
+# Tox is a tool for testing against multiple Python versions. It creates a .tox/ folder.
+.tox/
+
+# Other common test outputs
+.report.xml
+.cache
+nosetests.xml
+
+# ------------------------------------------
+# 5. IDEs and Editors
+# ------------------------------------------
+#
+# PyCharm
+.idea/
+
+# VS Code
+.vscode/
+!.vscode/settings.json
+!.vscode/tasks.json
+!.vscode/launch.json
+!.vscode/extensions.json
+
+# Atom/Visual Studio Code
+*.sublime-project
+*.sublime-workspace
+
+# Vim
+# Swap and backup files.
+*.swp
+*.swo
+*~
+
+# Emacs
+*~
+\#*\#
+/.emacs.desktop
+/.emacs.desktop.lock
+*.elc
+auto-save-list
+tramp
+.\#*
+
+# ------------------------------------------
+# 6. Operating System Files
+# ------------------------------------------
+#
+# macOS
+.DS_Store
+.AppleDouble
+.LSOverride
+Icon
+._*
+.DocumentRevisions-V100
+.fseventsd
+.Spotlight-V100
+.TemporaryItems
+.Trashes
+.VolumeIcon.icns
+.com.apple.timemachine.donotpresent
+
+# Windows
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+$RECYCLE.BIN/
+
+# Linux
+*~
+
+# ------------------------------------------
+# 7. Custom/Local Project Files
+# ------------------------------------------
+#
+# Add project-specific files or directories here.
+# For example, if you have a local 'backups' or 'scripts' directory that shouldn't be committed.
+#
+# backups/
+# local_scripts/
+# my_custom_config.ini
+
