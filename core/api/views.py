@@ -3,11 +3,18 @@ from rest_framework.response import Response
 from rest_framework.decorators import action
 from api.serializers import (
     RestaurantSerializer, MenuItemSerializer, OrderSerializer,
-    ReservationSerializer
+    ReservationSerializer, LoginSerializer, UserRegisterationSerializer
 )
 from main.models import Restaurant, MenuItem, Order, Reservation
 from rest_framework_simplejwt.views import TokenObtainPairView
+from rest_framework_simplejwt.tokens import RefreshToken
 
+from django.contrib.auth import login, authenticate, logout
+from rest_framework import status
+from django.contrib.auth import get_user_model
+
+
+User = get_user_model()
 class CustomTokenObtainPairView(TokenObtainPairView):
     # Custom if needed, e.g., add user data to token response
     pass
@@ -56,3 +63,49 @@ class ReservationViewSet(viewsets.ModelViewSet):
 
     def perform_create(self, serializer):
         serializer.save(user=self.request.user)
+
+
+
+
+
+# USER LOGIN, SIGNUP AND LOGOUT view
+
+class UserLoginViewSet(viewsets.ViewSet):
+    permission_classes = [permissions.AllowAny]
+    serializer_class = LoginSerializer
+
+    @action(detail=False, methods=['post'])
+    def login(self, request):
+        username = request.data.get('username')
+        password = request.data.get('password')
+
+        user = authenticate(request, username=username, password=password)
+        if user is not None:
+            # Generate and assign token logic here
+            refresh_token = RefreshToken.for_user(user)
+            access_token = refresh_token.access_token
+            return Response({
+                'refresh': str(refresh_token),
+                'access': str(access_token),
+                'user': {
+                    'username': user.username,
+                    'email': user.email,
+                    'status': {'Active' if user.is_active else 'Inactive'}
+                }
+            }, status=status.HTTP_200_OK)
+        else:
+            return Response({'error': 'Invalid credentials'}, status=status.HTTP_401_UNAUTHORIZED)
+        
+class UserRegisterationView(viewsets.ViewSet):
+    permission_classes = [permissions.AllowAny]
+    serializer_class = UserRegisterationSerializer
+
+    @action(detail=False, methods=['post'])
+    def register(self, request, *args, **kwargs):
+        serializer = self.serializer_class(data=request.data)
+        if serializer.is_valid():
+            user = serializer.save()
+            user.set_password(serializer.validated_data['password'])
+            user.save()
+            return Response({'message': 'User registered successfully'}, status=status.HTTP_201_CREATED)
+        return Response(serializer.errors, status=status.HTTP_400_BAD_REQUEST)
